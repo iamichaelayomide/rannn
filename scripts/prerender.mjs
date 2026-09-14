@@ -1143,6 +1143,22 @@ const showcaseSectionHtml = `
 // Replace Interactive Showcase in baseHtml
 html = html.replace(/<!-- Interactive Showcase: Liquid 3-Card Carousel Slider -->[\s\S]*?<!-- Ready to Scale/, `${showcaseSectionHtml.trim()}\n\n      <!-- Ready to Scale`);
 
+// Add Terms & Conditions consent checkbox to scale-proposal-form
+html = html.replace(
+  /<label class="enquiry-consent">\s*<input type="checkbox" id="proposal-consent" required>[\s\S]*?<\/label>/,
+  `<label class="enquiry-consent cursor-pointer select-none">
+                  <input type="checkbox" id="proposal-consent" required>
+                  <span>I agree that Olympus Atelier may contact me about this enquiry.</span>
+                </label>
+
+                <div id="proposal-terms-container" class="terms-consent-box">
+                  <label class="enquiry-consent cursor-pointer select-none">
+                    <input type="checkbox" id="proposal-terms-checkbox" name="terms_consent" required>
+                    <span>I confirm that I have read, understood, and agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1">Terms &amp; Conditions <iconify-icon icon="solar:arrow-right-up-linear" class="text-xs"></iconify-icon></a> before making payment or booking.</span>
+                  </label>
+                </div>`
+);
+
 // Replace PAGE 2 in baseHtml
 html = html.replace(/<!-- PAGE 2: SERVICES -->[\s\S]*?<\/section>/, servicesSection.trim());
 

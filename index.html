@@ -2004,10 +2004,17 @@
                   <textarea id="proposal-details" rows="4" class="w-full glass-input px-4 py-3 rounded-xl text-sm placeholder-neutral-600" placeholder="Tell us about your goals and current challenges..." required></textarea>
                 </div>
 
-                <label class="enquiry-consent">
+                <label class="enquiry-consent cursor-pointer select-none">
                   <input type="checkbox" id="proposal-consent" required>
                   <span>I agree that Olympus Atelier may contact me about this enquiry.</span>
                 </label>
+
+                <div id="proposal-terms-container" class="terms-consent-box">
+                  <label class="enquiry-consent cursor-pointer select-none">
+                    <input type="checkbox" id="proposal-terms-checkbox" name="terms_consent" required>
+                    <span>I confirm that I have read, understood, and agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1">Terms &amp; Conditions <iconify-icon icon="solar:arrow-right-up-linear" class="text-xs"></iconify-icon></a> before making payment or booking.</span>
+                  </label>
+                </div>
                 <input type="text" id="proposal-website" class="enquiry-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <div id="scale-turnstile-container" class="flex justify-center"></div>
 

@@ -842,6 +842,19 @@
 
     document.getElementById('scale-proposal-form')?.addEventListener('submit', event => {
       event.preventDefault();
+      const termsCheckbox = document.getElementById('proposal-terms-checkbox');
+      const termsContainer = document.getElementById('proposal-terms-container');
+      if (termsCheckbox && !termsCheckbox.checked) {
+        const pStatus = document.getElementById('proposal-form-status');
+        if (pStatus) {
+          pStatus.textContent = 'Please confirm that you have read and agreed to the Terms & Conditions before submitting.';
+          pStatus.classList.add('text-amber-400');
+        }
+        termsContainer?.classList.add('terms-highlight');
+        termsCheckbox.focus();
+        termsContainer?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       event.stopImmediatePropagation();
       const isEvent = typeof scaleFormPath === 'undefined' || scaleFormPath === 'event';
       const name = document.getElementById('proposal-name')?.value.trim() || '';
@@ -1043,6 +1056,8 @@
         const email = document.getElementById('proposal-email')?.value.trim() || '';
         const message = document.getElementById('proposal-details')?.value.trim() || '';
         const consent = document.getElementById('proposal-consent')?.checked === true;
+        const termsGiven = document.getElementById('proposal-terms-checkbox')?.checked === true;
+        const termsContainer = document.getElementById('proposal-terms-container');
         const eventDate = document.getElementById('event-date')?.value || '';
         const eventLocation = document.getElementById('event-location')?.value.trim() || '';
         const projectBudget = document.getElementById('project-budget')?.value.trim() || '';
@@ -1053,10 +1068,13 @@
           || document.getElementById('project-timeline')?.value
           || '';
 
-        if (!proposalForm.checkValidity() || !consent || message.length < 10) {
+        if (!proposalForm.checkValidity() || !consent || !termsGiven || message.length < 10) {
           proposalForm.reportValidity();
-          statusNode.textContent = 'Please complete the required details and consent before sending.';
+          statusNode.textContent = 'Please complete the required details, accept consent, and confirm the Terms & Conditions before sending.';
           statusNode.classList.add('error');
+          if (!termsGiven) {
+            termsContainer?.classList.add('terms-highlight');
+          }
           return;
         }
 
@@ -1083,6 +1101,7 @@
             event_hours: eventMode ? document.getElementById('event-hours')?.value || null : null,
             message,
             consent,
+            terms_agreed: true,
             source_page: window.location.hash.split('?')[0].replace(/^#/, '') || 'home',
             source_cta: eventMode ? 'Embedded event form' : 'Embedded project form',
             source_url: window.location.href,

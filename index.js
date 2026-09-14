@@ -916,6 +916,7 @@ const validateScaleForm = () => {
   const emailVal = document.getElementById('proposal-email').value.trim();
   const detailsVal = document.getElementById('proposal-details').value.trim();
   const consentGiven = document.getElementById('proposal-consent')?.checked === true;
+  const termsGiven = document.getElementById('proposal-terms-checkbox')?.checked === true;
 
   let isPathValid = false;
 
@@ -928,7 +929,7 @@ const validateScaleForm = () => {
     isPathValid = (budgetVal !== '');
   }
 
-  const isFormValid = (nameVal !== '' && emailVal !== '' && detailsVal !== '' && isPathValid && consentGiven);
+  const isFormValid = (nameVal !== '' && emailVal !== '' && detailsVal !== '' && isPathValid && consentGiven && termsGiven);
 
   if (isFormValid) {
     submitBtn.removeAttribute('disabled');
@@ -950,7 +951,8 @@ const setupFormValidationListeners = () => {
     'event-date',
     'event-location',
     'project-budget',
-    'proposal-consent'
+    'proposal-consent',
+    'proposal-terms-checkbox'
   ];
 
   inputs.forEach(id => {
@@ -961,6 +963,15 @@ const setupFormValidationListeners = () => {
     }
   });
 
+  const termsCheckbox = document.getElementById('proposal-terms-checkbox');
+  const termsContainer = document.getElementById('proposal-terms-container');
+  if (termsCheckbox) {
+    termsCheckbox.addEventListener('change', () => {
+      if (termsCheckbox.checked) {
+        termsContainer?.classList.remove('terms-highlight');
+      }
+    });
+  }
 };
 
 // FAQ Accordion functionality
